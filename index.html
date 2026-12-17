@@ -13,13 +13,13 @@
 *{box-sizing:border-box;min-width:0;margin:0}
 html{background:#000}
 body{background:#000;color:var(--ink);font:16px/1.3 -apple-system,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;position:relative;overflow-x:hidden}
-.bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:#0a0908}
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:#4a1556}
 .bg i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.85}
-.bg i:nth-child(1){width:60vmax;height:40vmax;left:-15vmax;top:-8vmax;background:#f6e7c1}
-.bg i:nth-child(2){width:46vmax;height:46vmax;right:-14vmax;top:10vmax;background:#f4a7b9}
-.bg i:nth-child(3){width:50vmax;height:34vmax;left:6vmax;bottom:-10vmax;background:#9fc6f2}
-.bg i:nth-child(4){width:30vmax;height:30vmax;right:6vmax;bottom:8vmax;background:#f7d66b}
-.bg::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.18)}
+.bg i:nth-child(1){width:60vmax;height:40vmax;left:-15vmax;top:-8vmax;background:#8f3f9f}
+.bg i:nth-child(2){width:46vmax;height:46vmax;right:-14vmax;top:10vmax;background:#a05fae}
+.bg i:nth-child(3){width:50vmax;height:34vmax;left:6vmax;bottom:-10vmax;background:#5b1f6b}
+.bg i:nth-child(4){width:30vmax;height:30vmax;right:6vmax;bottom:8vmax;background:#7a2d8c}
+.bg::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.08)}
 main{position:relative;z-index:1;max-width:760px;margin:auto;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 32px)}
 header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 header div{flex:1}
@@ -30,7 +30,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #ref svg{width:20px;height:20px}
 #ref.spin svg{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.t{background:#000;border:1px solid var(--line);border-radius:22px;padding:14px;min-height:150px;display:flex;flex-direction:column}
+.t{background:#00000059;backdrop-filter:blur(2px);border:1px solid var(--line);border-radius:22px;padding:14px;min-height:150px;display:flex;flex-direction:column}
 .t.w{grid-column:span 2;min-height:190px}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 .top h3{font-size:19px;font-weight:400}
@@ -45,7 +45,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .w .head .num svg{height:34px}
 .bars{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;align-items:end;height:74px;margin-top:auto}
 .bars div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
-.bars i{display:block;width:5px;border-radius:2px;background:var(--bar);min-height:4px}
+.bars i{display:block;width:9px;border-radius:5px;background:var(--bar);min-height:4px}
 .bars .d i{background:#fff}
 .bars span{font-size:13px;color:var(--g)}
 .stages{display:flex;gap:3px;height:10px;margin-top:12px}
@@ -58,6 +58,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .row{display:flex;justify-content:space-between;font-size:13px;color:var(--g)}
 .track{height:6px;background:#ffffff26;border-radius:3px;margin-top:10px;overflow:hidden}
 .track i{display:block;height:100%;background:#fff;border-radius:3px}
+.line{position:relative;height:84px;margin-top:auto;padding-top:6px}.line svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.line .pt{position:absolute;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #ffffff40;transform:translate(-50%,-50%)}
 #err{display:none;margin-top:12px;padding:14px;border-radius:16px;background:#000;border:1px solid #ff8a8a88;color:#ffd2d2}
 footer{margin-top:18px;font-size:13px;color:#fffc;text-shadow:0 1px 8px #000a}
 h2{font-size:19px;font-weight:400;margin:22px 0 10px;text-shadow:0 1px 8px #0008}
@@ -100,6 +101,10 @@ const ICON={bolt:'<path d="M13 3 5 13h6l-1 8 8-10h-6z"/>',moon:'<path d="M20 14A
 const ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
 const tile=(o)=>`<article class="t${o.w?' w':''}"><div class="top"><h3>${o.title}</h3>${ic(o.icon)}</div><p class="sub">${o.sub||''}</p>${o.extra||''}<div class="num">${dots(o.num,o.title+' '+o.num)}${o.unit?`<small>${o.unit}</small>`:''}</div></article>`;
 const bars=(days,k,lo,hi)=>{const c=Array.from({length:7},(_,i)=>days[i-(7-days.length)]);return `<div class="bars">${c.map((d,i)=>{const v=d?d[k]:null;return `<div class="${i===6?'d':''}"><i style="height:${n(v)?Math.max(4,(v-lo)/(hi-lo||1)*100)*0.72:4}%;${n(v)?'':'opacity:.4'}"></i><span>${d?wd(d.d):''}</span></div>`}).join('')}</div>`};
+const line=(vals,lo,hi)=>{const v=vals.filter(n);if(v.length<2)return '';const W=300,H=80,P=6,pts=v.map((y,i)=>[i/(v.length-1)*W,H-P-(y-lo)/(hi-lo||1)*(H-2*P)]);
+  let d='M'+pts[0][0]+' '+pts[0][1];for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;d+=` C${p1[0]+(p2[0]-p0[0])/6} ${p1[1]+(p2[1]-p0[1])/6} ${p2[0]-(p3[0]-p1[0])/6} ${p2[1]-(p3[1]-p1[1])/6} ${p2[0]} ${p2[1]}`}
+  const av=v.reduce((a,b)=>a+b,0)/v.length,ay=H-P-(av-lo)/(hi-lo||1)*(H-2*P),last=pts[pts.length-1];
+  return `<div class="line"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><line x1="0" x2="${W}" y1="${ay}" y2="${ay}" stroke="#fff" stroke-opacity=".4" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/><path d="${d}" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><span class="pt" style="left:${last[0]/W*100}%;top:${last[1]/H*100}%"></span></div>`};
 const scale=a=>{a=a.filter(n);return a.length?[Math.min(...a)*0.8,Math.max(...a)]:[0,1]};
 
 function draw(data){
@@ -122,7 +127,7 @@ function draw(data){
       extra:''})+
     tile({title:'Sonno',icon:'moon',sub:n(t.sleepScore)?'punteggio '+t.sleepScore:'ultima notte',num:hm(t.sleepSec)})+
     `<article class="t w" style="min-height:0"><div class="head"><div><div class="top"><h3>Sonno nella notte</h3></div><p class="sub">fasi, ultima notte</p></div></div>${stages||'<p class="sub">Fasi non disponibili</p>'}</article>`+
-    `<article class="t w"><div class="head"><div><h3 style="font-weight:400;font-size:19px">HRV</h3><p class="sub">${ST[t.hrvStatus]||'notturna'}${df!==null?' · '+(df>=0?'+':'')+df+'% sulla media':''}${n(t.hrvWeek)?' · media 7 gg '+t.hrvWeek+' ms':''}</p></div><div class="num">${dots(N(t.hrv),'HRV '+N(t.hrv))}<small>ms</small></div></div>${band}${bars(days,'hrv',hl,hh)}</article>`+
+    `<article class="t w"><div class="head"><div><h3 style="font-weight:400;font-size:19px">HRV</h3><p class="sub">${ST[t.hrvStatus]||'notturna'}${df!==null?' · '+(df>=0?'+':'')+df+'% sulla media':''}${n(t.hrvWeek)?' · media 7 gg '+t.hrvWeek+' ms':''}</p></div><div class="num">${dots(N(t.hrv),'HRV '+N(t.hrv))}<small>ms</small></div></div>${band}${line(days.map(d=>d.hrv),hl,hh)}</article>`+
     tile({title:'Passi',icon:'shoe',sub:pct!==null?pct+'% obiettivo':'obiettivo',num:N(t.steps),extra:`<div class="track"><i style="width:${Math.min(100,pct||0)}%"></i></div>`})+
     tile({title:'Energia',icon:'batt',sub:n(t.bbWake)?'sveglia '+t.bbWake+(n(t.bbLow)?' · min '+t.bbLow:'')+(n(t.bbHigh)?' · max '+t.bbHigh:''):'Body Battery',num:N(bb),unit:'%',extra:`<div class="track"><i style="width:${n(bb)?bb:0}%"></i></div>`})+
     tile({title:'Cuore',icon:'heart',sub:n(t.rhr)&&ra?'a riposo · '+(t.rhr<=ra?'sotto':'sopra')+' la media ('+Math.round(ra)+')':'a riposo',num:N(t.rhr),unit:'bpm'})+
@@ -130,10 +135,10 @@ function draw(data){
     tile({title:'Attività',icon:'wave',sub:'kcal attive',num:N(t.kcal)})+
     tile({title:'Distanza',icon:'shoe',sub:'oggi',num:n(t.km)?t.km.toFixed(1):'--',unit:'km'});
 
-  const wk=(title,k,sub,lo,hi,val)=>`<article class="t w"><div class="head"><div><h3 style="font-weight:400;font-size:19px">${title}</h3><p class="sub">${sub}</p></div><div class="num">${val}</div></div>${bars(days,k,lo,hi)}</article>`;
+  const wk=(title,k,sub,lo,hi,val,ln)=>`<article class="t w"><div class="head"><div><h3 style="font-weight:400;font-size:19px">${title}</h3><p class="sub">${sub}</p></div><div class="num">${val}</div></div>${ln?line(days.map(d=>d[k]),lo,hi):bars(days,k,lo,hi)}</article>`;
   const [sl,sh]=scale(days.map(d=>d.sleepSec)),[pl,ph]=scale(days.map(d=>d.steps)),ra7=avg(days.map(d=>d.rec));
   $('week').innerHTML=
-    wk('Recupero','rec','media '+(ra7===null?'--':Math.round(ra7))+'%',0,100,dots(N(t.rec),'Recupero '+N(t.rec))+'<small>%</small>')+
+    wk('Recupero','rec','media '+(ra7===null?'--':Math.round(ra7))+'%',0,100,dots(N(t.rec),'Recupero '+N(t.rec))+'<small>%</small>',1)+
     wk('Sonno','sleepSec','durata per notte',sl,sh,dots(hm(t.sleepSec),'Sonno '+hm(t.sleepSec)))+
     wk('Passi','steps','al giorno',pl,ph,dots(N(t.steps),'Passi '+N(t.steps)));
 }
