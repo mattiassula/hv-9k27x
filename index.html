@@ -84,8 +84,8 @@ h2{font-size:19px;font-weight:400;margin:22px 0 10px;text-shadow:0 1px 8px #0008
 const $=id=>document.getElementById(id);
 const n=v=>typeof v==='number'&&isFinite(v);
 const N=v=>n(v)?String(Math.round(v)):'--';
-const hm=s=>n(s)?Math.floor(s/3600)+':'+String(Math.round(s%3600/60)%60).padStart(2,'0'):'--';
-const fmtH=s=>n(s)?Math.floor(s/3600)+'h '+String(Math.round(s%3600/60)%60).padStart(2,'0')+'m':'–';
+const hm=s=>{if(!n(s))return'--';const m=Math.round(s/60);return Math.floor(m/60)+':'+String(m%60).padStart(2,'0')};
+const fmtH=s=>{if(!n(s))return'–';const m=Math.round(s/60);return Math.floor(m/60)+'h '+String(m%60).padStart(2,'0')+'m'};
 const nf=new Intl.NumberFormat('it-IT');
 const ST={BALANCED:'equilibrata',UNBALANCED:'sbilanciata',LOW:'bassa',POOR:'scarsa'};
 const say=r=>!n(r)?'In attesa':r>=67?'Pronto a spingere':r>=34?'Allenamento moderato':'Giornata di recupero';
