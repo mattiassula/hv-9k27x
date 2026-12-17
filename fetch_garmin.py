@@ -20,12 +20,25 @@ KEEP_DAYS = 14
 
 
 def http(method, path, headers, params=None):
+    import time
     url = BASE + path
     if params:
         url += "?" + urllib.parse.urlencode(params)
-    req = urllib.request.Request(url, method=method, headers=headers)
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return r.read().decode("utf-8")
+    headers = {"User-Agent": "Mozilla/5.0 (compatible; personal-garmin-summary/1.0)", **headers}
+    last = None
+    for attempt in range(4):
+        req = urllib.request.Request(url, method=method, headers=headers, data=b"" if method == "POST" else None)
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return r.read().decode("utf-8")
+        except urllib.error.HTTPError as e:
+            if e.code < 500:
+                raise
+            last = e
+            body = e.read()[:300].decode("utf-8", "replace")
+            print(f"Garmin HTTP {e.code} su {path} (tentativo {attempt + 1}/4): {body}", file=sys.stderr)
+            time.sleep(3 * (attempt + 1))
+    raise last
 
 
 def get_token(key):
