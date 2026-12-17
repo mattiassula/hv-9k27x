@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#000000">
+<title>Recupero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--card:#111418;--ink:#fff;--g:#ffffffa8;--m:#ffffff70;--line:#ffffff1f;color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 Manrope,system-ui,sans-serif;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 32px);max-width:820px;margin:auto;-webkit-font-smoothing:antialiased}
+h2{font-size:20px;font-weight:700;margin:28px 0 12px}
+.g{color:var(--g)}.m{color:var(--m)}
+button{font:inherit;color:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;align-items:center;gap:12px}
+header div{flex:1}
+header h1{font-size:32px;font-weight:800;line-height:1.05}
+#ref{width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:#ffffff10;display:grid;place-items:center}
+#ref svg{width:20px;height:20px}
+#ref.spin svg{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+<header>
+  <div><h1>Recupero</h1><p class="g" id="sub">Carico i dati…</p></div>
+  <button id="ref" aria-label="Aggiorna"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></button>
+</header>
+
+<style>
+.hero{margin-top:20px;border-radius:28px;padding:22px;background:radial-gradient(120% 90% at 0% 0%,#3a1a0a 0%,#111418 60%);display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+.ring{position:relative;width:min(44vw,180px);aspect-ratio:1}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .v{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring b{font-size:clamp(40px,11vw,56px);font-weight:800;line-height:1}
+.ring span{font-size:15px;color:var(--g)}
+.why{display:grid;gap:12px}
+.why div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.why div:last-child{border:0;padding:0}
+.why b{font-weight:700}
+#verdict{font-size:24px;font-weight:800}
+@media(max-width:520px){.hero{grid-template-columns:1fr;justify-items:center}.why{width:100%}}
+</style>
+<section class="hero">
+  <div class="ring">
+    <svg viewBox="0 0 120 120"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a2b"/><stop offset="1" stop-color="#3ddc84"/></linearGradient></defs>
+      <circle cx="60" cy="60" r="50" fill="none" stroke="#ffffff1c" stroke-width="12"/>
+      <circle id="arc" cx="60" cy="60" r="50" fill="none" stroke="url(#rg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 400"/></svg>
+    <div class="v"><b id="rec">–</b><span>recupero</span></div>
+  </div>
+  <div class="why">
+    <p id="verdict">–</p>
+    <div><span class="g">Punteggio sonno</span><b id="w1">–</b></div>
+    <div><span class="g">HRV su tua media</span><b id="w2">–</b></div>
+    <div><span class="g">Body Battery al risveglio</span><b id="w3">–</b></div>
+  </div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:12px}
+.card{border-radius:24px;padding:18px;min-height:170px;display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden}
+.card h3{font-size:17px;font-weight:700}
+.card .big{font-size:40px;font-weight:800;line-height:1.05;margin-top:auto}
+.card .big small{font-size:17px;font-weight:600;color:var(--g);margin-left:4px}
+.c-sleep{background:linear-gradient(160deg,#1d3fb8,#0b1330 70%)}
+.c-hrv{background:linear-gradient(160deg,#7a2bd6,#1a0b33 70%)}
+.c-rhr{background:linear-gradient(160deg,#c8322a,#2a0c0a 70%)}
+.c-bb{background:linear-gradient(160deg,#0f8f7a,#06231e 70%)}
+.c-steps{background:linear-gradient(160deg,#3f9a1c,#0c2108 70%)}
+.c-stress{background:linear-gradient(160deg,#c4621a,#2a1406 70%)}
+.stages{display:flex;height:10px;border-radius:5px;overflow:hidden;background:#ffffff1c;margin-top:8px}
+.leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--g)}
+.leg i{display:inline-block;width:8px;height:8px;border-radius:4px;margin-right:5px}
+.band{position:relative;height:10px;border-radius:5px;background:#ffffff1c;margin-top:8px}
+.band .ok{position:absolute;top:0;bottom:0;background:#ffffff40;border-radius:5px}
+.band .dot{position:absolute;top:-3px;width:16px;height:16px;border-radius:8px;background:#fff;border:3px solid #7a2bd6;transform:translateX(-50%)}
+.bar{height:10px;border-radius:5px;background:#ffffff1c;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;border-radius:5px;background:#fff}
+.row{display:flex;justify-content:space-between;font-size:13px;color:var(--g)}
+</style>
+<div class="grid">
+  <article class="card c-sleep"><h3>Sonno</h3><p class="g" id="s-sub">–</p><p class="big" id="s-big">–</p><div class="stages" id="s-st"></div><div class="leg" id="s-leg"></div></article>
+  <article class="card c-hrv"><h3>HRV notturna</h3><p class="g" id="h-sub">–</p><p class="big" id="h-big">–</p><div class="band"><div class="ok" id="h-ok"></div><div class="dot" id="h-dot"></div></div><div class="row"><span id="h-lo"></span><span>fascia normale</span><span id="h-hi"></span></div></article>
+  <article class="card c-rhr"><h3>Frequenza a riposo</h3><p class="g" id="r-sub">–</p><p class="big" id="r-big">–</p></article>
+  <article class="card c-bb"><h3>Body Battery</h3><p class="g" id="b-sub">–</p><p class="big" id="b-big">–</p><div class="bar"><i id="b-bar"></i></div><div class="row"><span id="b-lo"></span><span id="b-hi"></span></div></article>
+  <article class="card c-steps"><h3>Passi</h3><p class="g" id="p-sub">–</p><p class="big" id="p-big">–</p><div class="bar"><i id="p-bar"></i></div></article>
+  <article class="card c-stress"><h3>Stress medio</h3><p class="g" id="t-sub">–</p><p class="big" id="t-big">–</p><div class="bar"><i id="t-bar"></i></div></article>
+</div>
+
+<style>
+.week{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.wk{background:var(--card);border-radius:24px;padding:18px}
+.wk h3{font-size:17px;font-weight:700;display:flex;justify-content:space-between}
+.wk h3 span{font-weight:600;color:var(--g);font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:110px;margin-top:14px}
+.cols div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
+.cols i{display:block;width:100%;max-width:22px;border-radius:11px;min-height:8px}
+.cols span{font-size:13px;color:var(--m)}
+.cols .t span{color:var(--ink);font-weight:700}
+</style>
+<h2>Ultimi 7 giorni</h2>
+<div class="week" id="week"></div>
+
+<style>
+footer{margin-top:28px;font-size:13px;color:var(--m)}
+#err{display:none;margin-top:16px;padding:14px;border-radius:16px;background:#3a0f0f;color:#ffd2d2}
+</style>
+<p id="err"></p>
+<footer>Il recupero è una media di punteggio sonno, Body Battery al risveglio e HRV rispetto alla tua media settimanale. Non è un dato Garmin né un'indicazione medica. Dati da Garmin Connect, aggiornati da GitHub ogni 20 minuti circa.</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id), set=(id,t)=>{$(id).textContent=t};
+const n=v=>typeof v==='number'&&isFinite(v);
+const fmtH=s=>n(s)?Math.floor(s/3600)+'h '+String(Math.round(s%3600/60)).padStart(2,'0')+'m':'–';
+const nf=new Intl.NumberFormat('it-IT');
+const ST={BALANCED:'Equilibrata',UNBALANCED:'Sbilanciata',LOW:'Bassa',POOR:'Scarsa'};
+const verdict=r=>!n(r)?'In attesa dei dati':r>=67?'Pronto a spingere':r>=34?'Allenamento moderato':'Giornata di recupero';
+const wd=d=>new Date(d+'T12:00:00Z').toLocaleDateString('it-IT',{weekday:'narrow',timeZone:'UTC'});
+const avg=a=>{a=a.filter(n);return a.length?a.reduce((x,y)=>x+y,0)/a.length:null};
+const ago=iso=>{const m=Math.round((Date.now()-Date.parse(iso))/60000);return m<1?'adesso':m<60?m+' min fa':m<1440?Math.round(m/60)+' h fa':Math.round(m/1440)+' g fa'};
+
+function draw(data){
+  const days=(data.days||[]).slice(-7), t=days[days.length-1]||{}, prev=days.slice(0,-1);
+  if(!days.length){set('sub','Nessun dato ancora: attendi il primo aggiornamento');return}
+  const today=new Date(t.d+'T12:00:00Z').toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});
+  set('sub',today+(data.updated?' · '+ago(data.updated):''));
+  set('rec',n(t.rec)?t.rec+'%':'–'); $('arc').setAttribute('stroke-dasharray',(n(t.rec)?t.rec/100*314:0)+' 400');
+  set('verdict',verdict(t.rec));
+  set('w1',n(t.sleepScore)?t.sleepScore+'/100':'–');
+  set('w2',n(t.hrv)&&n(t.hrvWeek)?(t.hrv>=t.hrvWeek?'+':'')+Math.round((t.hrv/t.hrvWeek-1)*100)+'%':'–');
+  set('w3',n(t.bbWake)?t.bbWake+'/100':'–');
+
+  set('s-big',fmtH(t.sleepSec)); set('s-sub',n(t.sleepScore)?'Punteggio '+t.sleepScore:'Ultima notte');
+  const stg=[['Profondo',t.deep,'#4b7bff'],['Leggero',t.light,'#8fb0ff'],['REM',t.rem,'#c18bff'],['Sveglio',t.awake,'#ff8a8a']], tot=stg.reduce((a,s)=>a+(s[1]||0),0);
+  $('s-st').innerHTML=tot?stg.map(s=>`<i style="width:${(s[1]||0)/tot*100}%;background:${s[2]}"></i>`).join(''):'';
+  $('s-leg').innerHTML=stg.filter(s=>n(s[1])).map(s=>`<span><i style="background:${s[2]}"></i>${s[0]} ${fmtH(s[1])}</span>`).join('');
+
+  set('h-big',n(t.hrv)?t.hrv:'–'); $('h-big').insertAdjacentHTML('beforeend','<small>ms</small>');
+  set('h-sub',(ST[t.hrvStatus]||'Stato non disponibile')+(n(t.hrvWeek)?' · media 7 gg '+t.hrvWeek+' ms':''));
+  if(n(t.hrvLow)&&n(t.hrvHigh)&&n(t.hrv)){const lo=Math.min(t.hrvLow,t.hrv)*0.85,hi=Math.max(t.hrvHigh,t.hrv)*1.1,p=v=>(v-lo)/(hi-lo)*100;
+    $('h-ok').style.cssText=`left:${p(t.hrvLow)}%;width:${p(t.hrvHigh)-p(t.hrvLow)}%`;$('h-dot').style.left=p(t.hrv)+'%';set('h-lo',t.hrvLow);set('h-hi',t.hrvHigh)}
+
+  set('r-big',n(t.rhr)?t.rhr:'–'); $('r-big').insertAdjacentHTML('beforeend','<small>bpm</small>');
+  const ra=avg(prev.map(d=>d.rhr)); set('r-sub',n(t.rhr)&&ra?(t.rhr<=ra?'Sotto':'Sopra')+' la media 7 gg ('+Math.round(ra)+')':'Media 7 gg non disponibile');
+
+  const bb=n(t.bbNow)?t.bbNow:t.bbWake; set('b-big',n(bb)?bb:'–'); $('b-bar').style.width=(n(bb)?bb:0)+'%';
+  set('b-sub',n(t.bbWake)?'Al risveglio '+t.bbWake:'Livello attuale'); set('b-lo',n(t.bbLow)?'min '+t.bbLow:''); set('b-hi',n(t.bbHigh)?'max '+t.bbHigh:'');
+
+  set('p-big',n(t.steps)?nf.format(t.steps):'–'); const goal=t.stepGoal||10000;
+  $('p-bar').style.width=Math.min(100,(t.steps||0)/goal*100)+'%';
+  set('p-sub','Obiettivo '+nf.format(goal)+(n(t.km)?' · '+nf.format(t.km)+' km':'')+(n(t.kcal)?' · '+t.kcal+' kcal attive':''));
+
+  set('t-big',n(t.stress)?t.stress:'–'); $('t-bar').style.width=(n(t.stress)?t.stress:0)+'%';
+  set('t-sub',!n(t.stress)?'Non disponibile':t.stress<26?'Riposo':t.stress<51?'Basso':t.stress<76?'Medio':'Alto');
+
+  const W=[['Recupero','rec','%',v=>v>=67?'#3ddc84':v>=34?'#ffb02e':'#ff5a4e'],['HRV','hrv',' ms',()=>'#a970ff'],['Sonno','sleepSec','',()=>'#4b7bff',fmtH],['Passi','steps','',()=>'#6fd33a',v=>nf.format(v)]];
+  $('week').innerHTML=W.map(([name,k,u,col,f])=>{const vals=days.map(d=>d[k]),ok=vals.filter(n),mx=Math.max(1,...ok),lo=ok.length?Math.min(...ok)*0.7:0,last=vals[vals.length-1],fm=f||(v=>v+u);
+    return `<div class="wk"><h3>${name}<span>${n(last)?fm(last):'–'}</span></h3><div class="cols">${days.map((d,i)=>{const v=d[k];
+      return `<div class="${i===days.length-1?'t':''}"><i style="height:${n(v)?Math.max(8,(v-lo)/(mx-lo||1)*100):8}%;background:${n(v)?col(v):'#ffffff26'}"></i><span>${wd(d.d)}</span></div>`}).join('')}</div></div>`}).join('');
+}
+
+async function load(){
+  $('ref').classList.add('spin'); $('err').style.display='none';
+  try{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'}); if(!r.ok)throw new Error('HTTP '+r.status); draw(await r.json())}
+  catch(e){$('err').textContent='Non riesco a leggere i dati ('+e.message+'). Riprova tra poco.';$('err').style.display='block'}
+  $('ref').classList.remove('spin');
+}
+$('ref').addEventListener('click',load);
+load();
+}
+</script>
+</body>
+</html>
